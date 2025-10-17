@@ -1,0 +1,7 @@
+{
+  "name": "Copy of Gicanda AI Voice Assistant",
+  "description": "Gicanda, your friendly AI voice assistant for Rwanda.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
