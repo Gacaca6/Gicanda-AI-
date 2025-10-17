@@ -26,10 +26,20 @@ import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 import { LiveAPIProvider } from './contexts/LiveAPIContext';
 
-const API_KEY = process.env.GEMINI_API_KEY as string;
+// @google/genai Coding Guidelines require using process.env.API_KEY.
+// This also resolves the "Property 'env' does not exist on type 'ImportMeta'" error
+// by replacing the line.
+// We declare process here to satisfy TypeScript in a browser environment.
+declare const process: {
+  env: {
+    API_KEY: string;
+  };
+};
+
+const API_KEY = process.env.API_KEY as string;
 if (typeof API_KEY !== 'string') {
   throw new Error(
-    'Missing required environment variable: REACT_APP_GEMINI_API_KEY'
+    'Missing required environment variable: API_KEY'
   );
 }
 

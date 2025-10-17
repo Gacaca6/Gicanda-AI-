@@ -1,20 +1,44 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Gicanda AI Voice Assistant
 
-# Run and deploy your AI Studio app
+This is a web application for the Gicanda AI Voice Assistant, designed for the people of Rwanda.
 
-This contains everything you need to run your app locally.
+## Running the Application Locally
 
-View your app in AI Studio: https://ai.studio/apps/drive/1XGnqo5tb43v_fKTCQ2shBDQirW--FLeS
+To run this application on your local computer, you'll need to have [Node.js](https://nodejs.org/) (version 18 or higher) and npm installed.
 
-## Run Locally
+### 1. Install Dependencies
 
-**Prerequisites:**  Node.js
+First, open your terminal, navigate to the project's root directory, and install the necessary dependencies by running:
 
+```bash
+npm install
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### 2. Set Up Your API Key
+
+The application requires a Gemini API key to function.
+
+1.  Create a new file named `.env.local` in the root of the project.
+2.  Open the `.env.local` file and add the following line, replacing `"YOUR_API_KEY_HERE"` with your actual Gemini API key:
+
+```
+VITE_GEMINI_API_KEY="YOUR_API_KEY_HERE"
+```
+
+The `.env.local` file is ignored by version control, so your API key will remain private.
+
+### 3. Start the Development Server
+
+Once the dependencies are installed and your API key is configured, you can start the local development server:
+
+```bash
+npm run dev
+```
+
+This will start the application, and you can access it in your web browser, usually at `http://localhost:5173`. The terminal will display the exact address.
+
+## Available Scripts
+
+-   `npm run dev`: Starts the development server.
+-   `npm run build`: Builds the application for production.
+-   `npm run preview`: Serves the production build locally to preview it.
