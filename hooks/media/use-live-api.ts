@@ -20,7 +20,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GenAILiveClient } from '../../lib/genai-live-client';
-import { LiveConnectConfig, Modality, LiveServerToolCall } from '@google/genai';
+import { LiveConnectConfig, LiveServerToolCall } from '@google/genai';
 import { AudioStreamer } from '../../lib/audio-streamer';
 import { audioContext } from '../../lib/utils';
 import VolMeterWorket from '../../lib/worklets/vol-meter';
@@ -101,23 +101,25 @@ export function useLiveApi({
     const onToolCall = (toolCall: LiveServerToolCall) => {
       const functionResponses: any[] = [];
 
-      for (const fc of toolCall.functionCalls) {
-        // Log the function call trigger
-        const triggerMessage = `Triggering function call: **${
-          fc.name
-        }**\n\`\`\`json\n${JSON.stringify(fc.args, null, 2)}\n\`\`\``;
-        useLogStore.getState().addTurn({
-          role: 'system',
-          text: triggerMessage,
-          isFinal: true,
-        });
+      if (toolCall.functionCalls) {
+        for (const fc of toolCall.functionCalls) {
+          // Log the function call trigger
+          const triggerMessage = `Triggering function call: **${
+            fc.name
+          }**\n\`\`\`json\n${JSON.stringify(fc.args, null, 2)}\n\`\`\``;
+          useLogStore.getState().addTurn({
+            role: 'system',
+            text: triggerMessage,
+            isFinal: true,
+          });
 
-        // Prepare the response
-        functionResponses.push({
-          id: fc.id,
-          name: fc.name,
-          response: { result: 'ok' }, // simple, hard-coded function response
-        });
+          // Prepare the response
+          functionResponses.push({
+            id: fc.id,
+            name: fc.name,
+            response: { result: 'ok' }, // simple, hard-coded function response
+          });
+        }
       }
 
       // Log the function call response

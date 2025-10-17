@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import PopUp from '../popup/PopUp';
 import WelcomeScreen from '../welcome-screen/WelcomeScreen';
-import { LiveConnectConfig, Modality, LiveServerContent } from '@google/genai';
+import { Modality, LiveServerContent } from '@google/genai';
 
 import { useLiveAPIContext } from '../../../contexts/LiveAPIContext';
 import {
@@ -219,7 +219,7 @@ export default function StreamingConsole() {
                   <strong>Sources:</strong>
                   <ul>
                     {t.groundingChunks
-                      .filter(chunk => chunk.web)
+                      .filter(chunk => chunk.web && chunk.web.uri)
                       .map((chunk, index) => (
                         <li key={index}>
                           <a

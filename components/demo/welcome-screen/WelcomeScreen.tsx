@@ -39,7 +39,7 @@ const welcomeContent: Record<Template, { title: string; description: string; pro
 
 const WelcomeScreen: React.FC = () => {
   const { template, setTemplate } = useTools();
-  const { title, description, prompts } = welcomeContent[template];
+  const { description, prompts } = welcomeContent[template];
   return (
     <div className="welcome-screen">
       <div className="welcome-content">
