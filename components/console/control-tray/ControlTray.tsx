@@ -38,9 +38,7 @@ function ControlTray({ children }: ControlTrayProps) {
   const { client, connected, connect, disconnect } = useLiveAPIContext();
 
   useEffect(() => {
-    // FIX: Cannot find name 'connectButton'. Did you mean 'connectButtonRef'?
     if (!connected && connectButtonRef.current) {
-      // FIX: Cannot find name 'connectButton'. Did you mean 'connectButtonRef'?
       connectButtonRef.current.focus();
     }
   }, [connected]);

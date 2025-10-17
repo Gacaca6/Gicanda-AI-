@@ -7,8 +7,10 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      // FIX: __dirname is not available in ES modules. Use import.meta.url to create an absolute path.
       '@': fileURLToPath(new URL('.', import.meta.url)),
     },
+  },
+  define: {
+    'process.env.API_KEY': JSON.stringify(process.env.API_KEY),
   },
 });

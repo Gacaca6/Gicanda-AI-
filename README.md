@@ -18,14 +18,14 @@ npm install
 
 The application requires a Gemini API key to function.
 
-1.  Create a new file named `.env.local` in the root of the project.
-2.  Open the `.env.local` file and add the following line, replacing `"YOUR_API_KEY_HERE"` with your actual Gemini API key:
+1.  Create a new file named `.env` in the root of the project.
+2.  Open the `.env` file and add the following line, replacing `"YOUR_API_KEY_HERE"` with your actual Gemini API key:
 
 ```
-VITE_GEMINI_API_KEY="YOUR_API_KEY_HERE"
+API_KEY="YOUR_API_KEY_HERE"
 ```
 
-The `.env.local` file is ignored by version control, so your API key will remain private.
+The `.env` file is ignored by version control, so your API key will remain private. When deploying to a service like Netlify, you will need to set the `API_KEY` as an environment variable in your site's settings.
 
 ### 3. Start the Development Server
 
@@ -35,10 +35,4 @@ Once the dependencies are installed and your API key is configured, you can star
 npm run dev
 ```
 
-This will start the application, and you can access it in your web browser, usually at `http://localhost:5173`. The terminal will display the exact address.
-
-## Available Scripts
-
--   `npm run dev`: Starts the development server.
--   `npm run build`: Builds the application for production.
--   `npm run preview`: Serves the production build locally to preview it.
+This will start the application, and you can access it in your web browser, usually at `http://localhost:5173`.
