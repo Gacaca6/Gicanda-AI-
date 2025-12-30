@@ -227,7 +227,7 @@ export class GenAILiveClient {
         );
         this.log(
           'server.inputTranscription',
-          serverContent.inputTranscription.text,
+          serverContent.inputTranscription.text || '',
         );
       }
 
@@ -239,7 +239,7 @@ export class GenAILiveClient {
         );
         this.log(
           'server.outputTranscription',
-          serverContent.outputTranscription.text,
+          serverContent.outputTranscription.text || '',
         );
       }
 
